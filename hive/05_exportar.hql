@@ -1,5 +1,5 @@
 -- =====================================================================
--- 📤 EXPORTAR: copia as tabelas Gold (e a de qualidade) do Hive para
+-- EXPORTAR: copia as tabelas Gold (e a de qualidade) do Hive para
 -- arquivos CSV na pasta dados/gold do seu computador.
 -- O dashboard (Streamlit) lê esses arquivos para desenhar os gráficos.
 -- Rodar: docker exec -it hive-server hive -f /scripts/05_exportar.hql
