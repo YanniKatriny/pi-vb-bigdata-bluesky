@@ -1,7 +1,11 @@
 # 🧠 O que o público fala sobre terapia e saúde mental
 
 **Projeto Integrador V-B** · Tecnologia em Big Data e Inteligência Artificial · PUC Goiás · 2026
+
+
 **Autora:** Yanni Katriny dos Reis Cogo
+
+
 **Organização parceira:** Terapeutas ON (plataforma para profissionais do cuidado)
 
 ---
