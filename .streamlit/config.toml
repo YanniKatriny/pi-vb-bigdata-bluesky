@@ -1,0 +1,11 @@
+# Tema visual do dashboard: identidade Terapeutas ON (paleta do manual da marca)
+[theme]
+base = "dark"
+primaryColor = "#0F8B8D"              # Turquesa elegante
+backgroundColor = "#241329"           # Roxo ameixado: fundo principal
+secondaryBackgroundColor = "#542C43"  # Ameixa profunda: caixas e tabela
+textColor = "#F6E7D5"                 # Champagne: texto
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
