@@ -37,7 +37,7 @@ except ImportError:
     sys.exit(1)
 
 # ----------------------------------------------------------------------
-# CONFIGURAÇÕES (pode editar esta parte)
+# CONFIGURAÇÕES
 # ----------------------------------------------------------------------
 
 # Palavras procuradas nos posts (sem acento e em minúsculas).
