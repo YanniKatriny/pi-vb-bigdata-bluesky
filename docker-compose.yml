@@ -1,0 +1,61 @@
+# Ambiente de Big Data do PI V-B: Hadoop (HDFS) + Hive, tudo em Docker.
+# Ligar:    docker compose up -d
+# Desligar: docker compose down     (os dados do HDFS ficam guardados)
+services:
+  namenode:                      # "gerente" do armazém: sabe onde está cada bloco
+    image: bde2020/hadoop-namenode:2.0.0-hadoop2.7.4-java8
+    container_name: namenode
+    volumes:
+      - namenode:/hadoop/dfs/name
+    environment:
+      - CLUSTER_NAME=pi-vb
+    env_file:
+      - ./hadoop-hive.env
+    ports:
+      - "50070:50070"            # painel web do HDFS: http://localhost:50070
+
+  datanode:                      # "prateleira": onde os blocos ficam guardados
+    image: bde2020/hadoop-datanode:2.0.0-hadoop2.7.4-java8
+    container_name: datanode
+    volumes:
+      - datanode:/hadoop/dfs/data
+    env_file:
+      - ./hadoop-hive.env
+    environment:
+      SERVICE_PRECONDITION: "namenode:50070"
+    ports:
+      - "50075:50075"
+
+  hive-server:                   # a "atendente": recebe as consultas SQL
+    image: bde2020/hive:2.3.2-postgresql-metastore
+    container_name: hive-server
+    env_file:
+      - ./hadoop-hive.env
+    environment:
+      HIVE_CORE_CONF_javax_jdo_option_ConnectionURL: "jdbc:postgresql://hive-metastore-postgresql/metastore"
+      SERVICE_PRECONDITION: "hive-metastore:9083"
+    volumes:
+      - ./dados:/dados           # a pasta dados/ do seu PC aparece aqui dentro
+      - ./hive:/scripts          # a pasta hive/ (scripts .hql) aparece aqui dentro
+    ports:
+      - "10000:10000"
+
+  hive-metastore:                # o "catálogo": guarda a descrição das tabelas
+    image: bde2020/hive:2.3.2-postgresql-metastore
+    container_name: hive-metastore
+    env_file:
+      - ./hadoop-hive.env
+    command: /opt/hive/bin/hive --service metastore
+    restart: on-failure          # se cair ao ligar (catálogo ainda não pronto), tenta de novo sozinho
+    environment:
+      SERVICE_PRECONDITION: "namenode:50070 datanode:50075 hive-metastore-postgresql:5432"
+    ports:
+      - "9083:9083"
+
+  hive-metastore-postgresql:     # banco onde o catálogo é salvo
+    image: bde2020/hive-metastore-postgresql:2.3.0
+    container_name: hive-metastore-postgresql
+
+volumes:
+  namenode:
+  datanode:

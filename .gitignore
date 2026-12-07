@@ -1,0 +1,7 @@
+# Dados NÃO vão para o GitHub (exigência do enunciado + LGPD)
+dados/
+*.csv
+cursor*.txt
+.venv/
+__pycache__/
+.env
