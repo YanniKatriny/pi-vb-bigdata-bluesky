@@ -1,8 +1,8 @@
--- =====================================================================
+-- ====================================================================
 -- CAMADA BRONZE: os dados CRUS, exatamente como o coletor salvou.
 -- Não corrige nem descarta nada. É a "foto original" dos dados.
 -- Rodar: docker exec -it hive-server hive -f /scripts/01_bronze.hql
--- =====================================================================
+-- ====================================================================
 
 -- Um "banco" (database) só para o projeto, como no MySQL
 CREATE DATABASE IF NOT EXISTS pi_vb;
